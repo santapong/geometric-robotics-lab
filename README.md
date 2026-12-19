@@ -53,11 +53,17 @@ geometric-robotics-lab/
 
 ## Quick Start
 
-### 1. Open the Interactive Workbench
+### 1. Launch as a Standalone Desktop App (or Web UI)
 ```bash
+# Standalone frameless desktop window (Brave/Chromium --app mode)
+python3 launch_desktop.py
+
+# Or serve locally in any browser
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
+
+**Studio controls:** drag any 3D viewport to orbit · scroll to zoom · double-click or press `R` to reset camera · `1–5` switch modules · `Space` play/pause · `T` dark/light theme.
 
 ### 2. Run Tests & Re-generate Experiments
 ```bash
