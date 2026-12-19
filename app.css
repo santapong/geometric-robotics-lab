@@ -106,6 +106,11 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
+}
+
+.controls-inline input[type="range"] {
+  width: 140px;
 }
 
 .controls-inline span {

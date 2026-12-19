@@ -355,8 +355,8 @@
 
     const ca = document.getElementById("canvas-lie-arm");
     const ctxa = clearCanvas(ca);
-    const L = [92, 76, 56];
-    const ox = 200, oy = 185;
+    const L = [80, 66, 48];
+    const ox = 200, oy = 205;
     const pts = [[ox, oy]];
     let ang = 0;
     const qs = [q1, q2, q3];
@@ -659,12 +659,12 @@
     ctxf.beginPath(); ctxf.arc(fcx, fcy, frad, 0, 2 * Math.PI); ctxf.stroke();
 
     // Draw target mode centers (body x-axis projected onto x-z plane)
-    [[modeA, "#34d399", "Mode A"], [modeB, "#f5a623", "Mode B"]].forEach(([Rm, col, lbl]) => {
+    [[modeA, "#34d399", "Mode A", -22, -22], [modeB, "#f5a623", "Mode B", 16, 20]].forEach(([Rm, col, lbl, dx, dy]) => {
       const px = fcx + Rm[0] * frad, py = fcy - Rm[6] * frad;
       ctxf.strokeStyle = col; ctxf.lineWidth = 2;
       ctxf.beginPath(); ctxf.arc(px, py, 14, 0, 2 * Math.PI); ctxf.stroke();
       ctxf.fillStyle = col; ctxf.font = "bold 11px monospace";
-      ctxf.fillText(lbl, px + 16, py + 4);
+      ctxf.fillText(lbl, px + dx, py + dy);
     });
 
     let maxOrth = 0;
