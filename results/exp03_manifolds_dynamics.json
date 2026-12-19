@@ -1,0 +1,11 @@
+{
+  "experiment": "exp03_manifolds_dynamics",
+  "s2_triangle_holonomy_rad": 1.570796,
+  "s2_triangle_exact_area_rad": 1.570796,
+  "spd_det_endpoints": 2.0,
+  "spd_euclidean_midpoint_det": 7.29,
+  "spd_riemannian_midpoint_det": 2.0,
+  "spd_frechet_mean_det": 2.0,
+  "christoffel_vs_coriolis_err": 2.245397236577778e-11,
+  "figure": "exp03_manifolds_dynamics.png"
+}

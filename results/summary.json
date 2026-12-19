@@ -1,0 +1,69 @@
+[
+  {
+    "experiment": "exp01_topology_rotations",
+    "loop_max_step_jump": {
+      "euler": 6.187886923444606,
+      "quat": 1.9999808552295237,
+      "rot6d": 0.017815505704363008
+    },
+    "mlp_autoencoder_deg": {
+      "euler": {
+        "mean_deg": 16.127,
+        "median_deg": 10.652,
+        "p95_deg": 43.844,
+        "max_deg": 155.97
+      },
+      "quat": {
+        "mean_deg": 11.785,
+        "median_deg": 10.363,
+        "p95_deg": 22.241,
+        "max_deg": 137.374
+      },
+      "rot6d": {
+        "mean_deg": 0.988,
+        "median_deg": 0.956,
+        "p95_deg": 1.81,
+        "max_deg": 2.5
+      }
+    },
+    "figure": "exp01_topology_rotations.png"
+  },
+  {
+    "experiment": "exp02_lie_poe_ik",
+    "linear_min_det_R": 0.2349,
+    "linear_max_orth_err": 1.0819,
+    "se3_screw_max_det_err": 6.661338147750939e-16,
+    "se3_screw_max_orth_err": 9.61481343191782e-16,
+    "ik_iterations": 21,
+    "ik_initial_err": 2.46,
+    "ik_final_err": 2.1171441157487678e-10,
+    "figure": "exp02_lie_poe_ik.png"
+  },
+  {
+    "experiment": "exp03_manifolds_dynamics",
+    "s2_triangle_holonomy_rad": 1.570796,
+    "s2_triangle_exact_area_rad": 1.570796,
+    "spd_det_endpoints": 2.0,
+    "spd_euclidean_midpoint_det": 7.29,
+    "spd_riemannian_midpoint_det": 2.0,
+    "spd_frechet_mean_det": 2.0,
+    "christoffel_vs_coriolis_err": 2.245397236577778e-11,
+    "figure": "exp03_manifolds_dynamics.png"
+  },
+  {
+    "experiment": "exp04_tensors_equivariance_rfm",
+    "max_power_invariance_err": 2.220446049250313e-15,
+    "cg_equivariance_max_err": {
+      "l0": 1.7763568394002505e-15,
+      "l1": 1.3608726004012153e-15,
+      "l2": 1.3189010295585304e-15
+    },
+    "rfm_initial_loss": 1.8332,
+    "rfm_final_loss": 0.4464,
+    "rfm_median_dist_to_nearest_mode_deg": 7.44,
+    "rfm_frac_mode_a": 0.56,
+    "rfm_max_orth_err": 2.390386005544977e-15,
+    "rfm_max_det_err": 1.6653345369377348e-15,
+    "figure": "exp04_tensors_equivariance_rfm.png"
+  }
+]

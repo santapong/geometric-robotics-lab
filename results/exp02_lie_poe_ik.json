@@ -1,0 +1,11 @@
+{
+  "experiment": "exp02_lie_poe_ik",
+  "linear_min_det_R": 0.2349,
+  "linear_max_orth_err": 1.0819,
+  "se3_screw_max_det_err": 6.661338147750939e-16,
+  "se3_screw_max_orth_err": 9.61481343191782e-16,
+  "ik_iterations": 21,
+  "ik_initial_err": 2.46,
+  "ik_final_err": 2.1171441157487678e-10,
+  "figure": "exp02_lie_poe_ik.png"
+}

@@ -1,0 +1,29 @@
+{
+  "experiment": "exp01_topology_rotations",
+  "loop_max_step_jump": {
+    "euler": 6.187886923444606,
+    "quat": 1.9999808552295237,
+    "rot6d": 0.017815505704363008
+  },
+  "mlp_autoencoder_deg": {
+    "euler": {
+      "mean_deg": 16.127,
+      "median_deg": 10.652,
+      "p95_deg": 43.844,
+      "max_deg": 155.97
+    },
+    "quat": {
+      "mean_deg": 11.785,
+      "median_deg": 10.363,
+      "p95_deg": 22.241,
+      "max_deg": 137.374
+    },
+    "rot6d": {
+      "mean_deg": 0.988,
+      "median_deg": 0.956,
+      "p95_deg": 1.81,
+      "max_deg": 2.5
+    }
+  },
+  "figure": "exp01_topology_rotations.png"
+}

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geometric Robotics Lab — Topology · Manifolds · Lie Groups · Tensors</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Geometric Robotics Lab</h1>
+      <p class="subtitle">Interactive workbench for Topology, Riemannian Manifolds, Lie Groups &amp; Tensors in Embodied AI</p>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Lab Modules">
+      <button class="tab active" data-tab="topology" role="tab">1 · Topology</button>
+      <button class="tab" data-tab="lie" role="tab">2 · Lie Groups</button>
+      <button class="tab" data-tab="manifolds" role="tab">3 · Manifolds</button>
+      <button class="tab" data-tab="tensors" role="tab">4 · Tensors &amp; Flow</button>
+      <button class="tab" data-tab="gallery" role="tab">5 · Verified Plots</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: TOPOLOGY -->
+    <section id="tab-topology" class="lab-panel active">
+      <div class="panel-header">
+        <div>
+          <h2>SO(3) ≅ ℝℙ³ Double Cover &amp; Continuity</h2>
+          <p>Scrub along a smooth closed rotation loop in SO(3). Watch <strong>Euler ZYX</strong> and <strong>canonical quaternions (w ≥ 0)</strong> jump discontinuously while <strong>6D Gram-Schmidt</strong> remains smooth.</p>
+        </div>
+        <div class="controls-inline">
+          <label>Loop θ: <span id="topo-angle-val">0°</span>
+            <input type="range" id="topo-angle" min="0" max="360" step="1" value="42" />
+          </label>
+          <button id="topo-play" class="btn">Play</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Live 3D Frame R(θ) ∈ SO(3)</h3>
+          <canvas id="canvas-topo-3d" width="520" height="330"></canvas>
+          <div class="metrics-row" id="topo-metrics"></div>
+        </div>
+        <div class="card">
+          <h3>Step Jump ‖rep(θ + Δθ) − rep(θ)‖ (Log Scale)</h3>
+          <canvas id="canvas-topo-plot" width="560" height="330"></canvas>
+          <div class="legend">
+            <span><i class="dot" style="background:#ff6b6b"></i>Euler ZYX (3D)</span>
+            <span><i class="dot" style="background:#f5a623"></i>Quaternion w ≥ 0 (4D)</span>
+            <span><i class="dot" style="background:#38bdf8"></i>6D Gram-Schmidt</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card verified-strip">
+        <strong>Verified Python MLP Autoencoder Benchmark (<code>experiments/exp01_topology_rotations.py</code>)</strong>
+        <div class="kpi-grid">
+          <div class="kpi"><span>Euler ZYX</span><strong>10.65° med</strong><small>p95 43.84° · max 155.97°</small></div>
+          <div class="kpi"><span>Quaternion (w ≥ 0)</span><strong>10.36° med</strong><small>p95 22.24° · max 137.37°</small></div>
+          <div class="kpi highlight"><span>6D Gram-Schmidt</span><strong>0.96° med</strong><small>p95 1.81° · max 2.50°</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIE GROUPS -->
+    <section id="tab-lie" class="lab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>SE(3) Screw Geodesic vs. Linear Matrix Blend &amp; PoE Kinematics</h2>
+          <p>Linear interpolation shrinks and shears rigid frames (<code>det(R)</code> collapses). The Lie-group screw path <code>Tₐ·Exp(t·Log(Tₐ⁻¹Tᵦ))</code> preserves rigidity to machine precision.</p>
+        </div>
+        <div class="controls-inline">
+          <label>t: <span id="lie-t-val">0.50</span>
+            <input type="range" id="lie-t" min="0" max="1" step="0.01" value="0.50" />
+          </label>
+          <button id="lie-play" class="btn">Play</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Rigid Frame Interpolation (Linear vs. SE(3) Screw)</h3>
+          <canvas id="canvas-lie-interp" width="540" height="330"></canvas>
+          <div class="metrics-row" id="lie-metrics"></div>
+        </div>
+        <div class="card">
+          <h3>3-Link Planar Product-of-Exponentials (PoE) Arm</h3>
+          <canvas id="canvas-lie-arm" width="540" height="250"></canvas>
+          <div class="sliders-grid">
+            <label>θ₁: <span id="arm-q1-val">30°</span><input type="range" id="arm-q1" min="-150" max="150" value="30" /></label>
+            <label>θ₂: <span id="arm-q2-val">45°</span><input type="range" id="arm-q2" min="-150" max="150" value="45" /></label>
+            <label>θ₃: <span id="arm-q3-val">-35°</span><input type="range" id="arm-q3" min="-150" max="150" value="-35" /></label>
+          </div>
+          <div class="metrics-row" id="arm-metrics"></div>
+        </div>
+      </div>
+
+      <div class="card verified-strip">
+        <strong>Verified Python Results (<code>experiments/exp02_lie_poe_ik.py</code>)</strong>
+        <div class="kpi-grid">
+          <div class="kpi"><span>Linear min det(R)</span><strong>0.2349</strong><small>max orth err 1.0819</small></div>
+          <div class="kpi highlight"><span>SE(3) Screw det(R)</span><strong>1.000000</strong><small>|det−1| = 6.66e-16</small></div>
+          <div class="kpi highlight"><span>6-DOF Lie Gauss-Newton IK</span><strong>21 iters</strong><small>err 2.46 → 2.12e-10</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MANIFOLDS -->
+    <section id="tab-manifolds" class="lab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Riemannian Manifolds: S² Parallel Transport &amp; SPD Stiffness Cone 𝒮₊₊²</h2>
+          <p>Curvature rotates a parallel-transported vector by the enclosed triangle area (Gauss-Bonnet). On the SPD manifold, affine-invariant geodesics keep determinant/volume smooth.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>S² Spherical Triangle Holonomy</h3>
+          <canvas id="canvas-man-s2" width="540" height="310"></canvas>
+          <div class="sliders-grid">
+            <label>Orbit: <span id="s2-az-val">38°</span><input type="range" id="s2-az" min="0" max="360" value="38" /></label>
+            <label>Vertex B lon: <span id="s2-lon-val">90°</span><input type="range" id="s2-lon" min="20" max="140" value="90" /></label>
+          </div>
+          <div class="metrics-row" id="s2-metrics"></div>
+        </div>
+        <div class="card">
+          <h3>SPD Stiffness Ellipsoids (Euclidean vs. Riemannian)</h3>
+          <canvas id="canvas-man-spd" width="540" height="310"></canvas>
+          <div class="sliders-grid">
+            <label>Interpolation t: <span id="spd-t-val">0.50</span><input type="range" id="spd-t" min="0" max="1" step="0.01" value="0.50" /></label>
+          </div>
+          <div class="metrics-row" id="spd-metrics"></div>
+        </div>
+      </div>
+
+      <div class="card verified-strip">
+        <strong>Verified Python Results (<code>experiments/exp03_manifolds_dynamics.py</code>)</strong>
+        <div class="kpi-grid">
+          <div class="kpi highlight"><span>S² Octant Holonomy</span><strong>1.570796 rad</strong><small>Exact area = π/2</small></div>
+          <div class="kpi"><span>SPD Euclidean Midpoint det</span><strong>7.29</strong><small>Endpoints det = 2.00 (+265%!)</small></div>
+          <div class="kpi highlight"><span>SPD Riemannian Midpoint det</span><strong>2.00</strong><small>Fréchet mean det = 2.00</small></div>
+          <div class="kpi highlight"><span>Christoffel vs. Coriolis err</span><strong>2.25e-11</strong><small>M(q)·Γq̇q̇ = C(q,q̇)q̇</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TENSORS & FLOW -->
+    <section id="tab-tensors" class="lab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Tensors (1⊗1 = 0⊕1⊕2 Equivariance) &amp; SO(3) Geodesic Flow</h2>
+          <p>Rotate frame <code>R ∈ SO(3)</code> to verify how scalars (<code>l=0</code>), vectors (<code>l=1</code>), and rank-2 symmetric traceless tensors (<code>l=2</code>) transform equivariantly. Animate Lie-Euler geodesic flow toward bimodal target orientations.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Clebsch-Gordan Decomposition 1⊗1 = 0⊕1⊕2</h3>
+          <canvas id="canvas-ten-cg" width="540" height="300"></canvas>
+          <div class="sliders-grid">
+            <label>Yaw: <span id="cg-yaw-val">35°</span><input type="range" id="cg-yaw" min="-180" max="180" value="35" /></label>
+            <label>Pitch: <span id="cg-pitch-val">20°</span><input type="range" id="cg-pitch" min="-90" max="90" value="20" /></label>
+            <label>Roll: <span id="cg-roll-val">-15°</span><input type="range" id="cg-roll" min="-180" max="180" value="-15" /></label>
+          </div>
+          <div class="metrics-row" id="cg-metrics"></div>
+        </div>
+        <div class="card">
+          <h3>SO(3) Bimodal Geodesic Flow (Lie Euler)</h3>
+          <canvas id="canvas-ten-flow" width="540" height="300"></canvas>
+          <div class="controls-inline" style="margin-top:8px;">
+            <label>Flow t: <span id="flow-t-val">0.00</span>
+              <input type="range" id="flow-t" min="0" max="1" step="0.01" value="0.00" />
+            </label>
+            <button id="flow-play" class="btn">Play</button>
+            <button id="flow-reset" class="btn secondary">Reseed</button>
+          </div>
+          <div class="metrics-row" id="flow-metrics"></div>
+        </div>
+      </div>
+
+      <div class="card verified-strip">
+        <strong>Verified Python Results (<code>experiments/exp04_tensors_equivariance_rfm.py</code>)</strong>
+        <div class="kpi-grid">
+          <div class="kpi highlight"><span>Twist/Wrench Power Err</span><strong>2.22e-15</strong><small>50 random SE(3) frames</small></div>
+          <div class="kpi highlight"><span>CG Equivariance Max Err</span><strong>1.78e-15</strong><small>l=0, l=1, l=2 exact</small></div>
+          <div class="kpi highlight"><span>SO(3) RFM (NumPy MLP)</span><strong>7.44° med</strong><small>loss 1.83→0.45 · orth 2.39e-15</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: VERIFIED PYTHON PLOTS -->
+    <section id="tab-gallery" class="lab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Verified Python Experiment Gallery</h2>
+          <p>Generated directly by <code>python3 experiments/run_all.py</code> (NumPy / SciPy / Matplotlib, 19 Dec 2026) with 6/6 mathematical invariant tests passing in <code>pytest</code>.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Exp 01 · Topology of SO(3) &amp; MLP Benchmark</h3>
+          <img class="plot-img" src="results/exp01_topology_rotations.png" alt="Topology discontinuity loop and autoencoder geodesic error CDF" />
+          <p class="plot-cap">6D Gram-Schmidt stays completely smooth (max jump <code>0.018</code>) and drops test median error from <code>10.7°</code> (Euler) / <code>10.4°</code> (Quaternion) down to <code>0.96°</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Exp 02 · SE(3) Screw Interpolation &amp; 6-DOF PoE IK</h3>
+          <img class="plot-img" src="results/exp02_lie_poe_ik.png" alt="SE(3) determinant preservation and Gauss-Newton IK convergence" />
+          <p class="plot-cap">Naive linear blending collapses <code>det(R)</code> to <code>0.2349</code>, while the Lie screw stays at <code>1.000000</code>. Damped Lie-group Gauss-Newton IK converges in 21 iterations to <code>2.12e-10</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Exp 03 · SPD Stiffness Cone &amp; Christoffel = Coriolis</h3>
+          <img class="plot-img" src="results/exp03_manifolds_dynamics.png" alt="SPD stiffness determinant and midpoint ellipsoid comparison" />
+          <p class="plot-cap">Euclidean midpoint swells stiffness determinant from <code>2.00 → 7.29</code>; affine-invariant Riemannian geodesic preserves <code>det = 2.00</code>. On the 2-link arm, <code>‖MΓq̇q̇ − Cq̇‖ = 2.25e-11</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Exp 04 · Clebsch-Gordan &amp; SO(3) Riemannian Flow Matching</h3>
+          <img class="plot-img" src="results/exp04_tensors_equivariance_rfm.png" alt="SO(3) Riemannian Flow Matching loss and bimodal generated x-axes" />
+          <p class="plot-cap">Pure-NumPy MLP learns a bimodal target on <code>SO(3)</code> via geodesic flow matching, integrating with Lie Euler to stay on manifold (<code>max ‖RᵀR − I‖ = 2.39e-15</code>, split 56% / 44%).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Zero-dependency browser workbench · Exact Python/NumPy twin &amp; pytest suite in <code>geomlab/</code>, <code>experiments/</code>, and <code>tests/</code>.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
