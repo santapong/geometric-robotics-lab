@@ -24,3 +24,5 @@ jobs:
         run: python3 experiments/run_all.py
       - name: Verify web UI assets exist
         run: test -f index.html && test -f app.css && test -f app.js && test -f results/summary.json
+      - name: Verify native .deb package builds cleanly
+        run: bash packaging/build_deb.sh && dpkg-deb --info dist/geometric-robotics-lab_1.0.0_all.deb

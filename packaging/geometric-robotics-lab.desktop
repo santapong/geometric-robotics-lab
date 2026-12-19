@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Geometric Robotics Lab
+GenericName=Robotics Geometry Workbench
+Comment=Native Qt5 desktop lab for Topology, Manifolds, Lie Groups, and Tensors in Embodied AI Robotics
+Exec=/usr/bin/geometric-robotics-lab
+Icon=geometric-robotics-lab
+Terminal=false
+Categories=Science;Education;Math;
+Keywords=robotics;lie-groups;manifolds;topology;tensors;so3;se3;
+StartupWMClass=geometric-robotics-lab

@@ -8,7 +8,8 @@
 An interactive research & learning lab for **Topology**, **Riemannian Manifolds**, **Lie Groups & Algebras**, and **Tensors** in **Embodied AI Robotics**.
 
 Includes:
-- **Zero-dependency interactive browser workbench** (`index.html`, `app.css`, `app.js`) with 4 live Canvas labs + a Verified Plots gallery tab.
+- **Native PyQt5 Linux desktop app (`.deb`)** (`desktop_app/`, `packaging/`) — true Qt5 desktop window (no WebView/browser!) with shaded 3D Gripper/Cube, `QSplitter` panes, dark/light themes, menus, and drag-to-orbit.
+- **Interactive web workbench** (`index.html`, `app.css`, `app.js`) for GitHub Pages.
 - **Pure NumPy/SciPy math library** (`geomlab/`) implementing every core operator from first principles.
 - **4 runnable experiments** (`experiments/`) generating JSON summaries and Matplotlib figures in `results/`.
 - **Mathematical invariant test suite** (`tests/test_geomlab.py`).
@@ -29,7 +30,14 @@ Includes:
 
 ```text
 geometric-robotics-lab/
-├── index.html                  # Interactive 5-tab browser workbench (zero build step)
+├── desktop_app/                # Native PyQt5 desktop app (zero WebView/browser)
+│   ├── canvas3d.py             # QPainter shaded 3D meshes, globes, plots
+│   └── main.py                 # QMainWindow, splitters, menus, themes, inspector
+├── packaging/                  # Debian .deb builder, .desktop entry & SVG icon
+│   ├── build_deb.sh
+│   ├── geometric-robotics-lab.desktop
+│   └── geometric-robotics-lab.svg
+├── index.html                  # Optional static web workbench (GitHub Pages)
 ├── app.css
 ├── app.js
 ├── geomlab/
@@ -53,15 +61,25 @@ geometric-robotics-lab/
 
 ## Quick Start
 
-### 1. Launch as a Standalone Desktop App (or Web UI)
+### 1. Install Native Desktop App (`.deb` — Ubuntu / Debian)
+Build the package cleanly with `dpkg-deb` (no root required to build):
 ```bash
-# Standalone frameless desktop window (Brave/Chromium --app mode)
-python3 launch_desktop.py
+bash packaging/build_deb.sh
+# Produces dist/geometric-robotics-lab_1.0.0_all.deb + .sha256
 
-# Or serve locally in any browser
-python3 -m http.server 8000
-# open http://localhost:8000
+# Install system-wide & launch from your app menu or terminal:
+sudo apt install ./dist/geometric-robotics-lab_1.0.0_all.deb
+geometric-robotics-lab
+
+# Uninstall later if needed:
+sudo apt remove geometric-robotics-lab
 ```
+You can also run it directly from source without installing:
+```bash
+python3 -m desktop_app.main
+```
+
+**Optional web preview:** `python3 -m http.server 8000` (or `python3 launch_desktop.py`).
 
 **Studio controls:** drag any 3D viewport to orbit · scroll to zoom · double-click or press `R` to reset camera · `1–5` switch modules · `Space` play/pause · `T` dark/light theme.
 
