@@ -284,3 +284,29 @@ code {
   font-size: 0.82rem;
   color: var(--muted);
 }
+
+.select-ctrl {
+  background: #0e1621;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.hint {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-left: 6px;
+}
+
+canvas.orbitable {
+  cursor: grab;
+  touch-action: none;
+}
+
+canvas.orbitable:active {
+  cursor: grabbing;
+}

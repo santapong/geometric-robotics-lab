@@ -30,7 +30,13 @@
           <p>Scrub along a smooth closed rotation loop in SO(3). Watch <strong>Euler ZYX</strong> and <strong>canonical quaternions (w ≥ 0)</strong> jump discontinuously while <strong>6D Gram-Schmidt</strong> remains smooth.</p>
         </div>
         <div class="controls-inline">
-          <label>Loop θ: <span id="topo-angle-val">0°</span>
+          <label>Object:
+            <select id="obj-shape" class="select-ctrl">
+              <option value="gripper" selected>Robot Gripper</option>
+              <option value="cube">Color Cube</option>
+            </select>
+          </label>
+          <label>Loop θ: <span id="topo-angle-val">42°</span>
             <input type="range" id="topo-angle" min="0" max="360" step="1" value="42" />
           </label>
           <button id="topo-play" class="btn">Play</button>
@@ -39,8 +45,8 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3>Live 3D Frame R(θ) ∈ SO(3)</h3>
-          <canvas id="canvas-topo-3d" width="520" height="330"></canvas>
+          <h3>Live 3D Body R(θ) ∈ SO(3) <small class="hint">(drag to orbit)</small></h3>
+          <canvas id="canvas-topo-3d" width="520" height="340" class="orbitable"></canvas>
           <div class="metrics-row" id="topo-metrics"></div>
         </div>
         <div class="card">
@@ -81,8 +87,8 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3>Rigid Frame Interpolation (Linear vs. SE(3) Screw)</h3>
-          <canvas id="canvas-lie-interp" width="540" height="330"></canvas>
+          <h3>3D Rigid Body Interpolation (Linear vs. SE(3) Screw) <small class="hint">(drag to orbit)</small></h3>
+          <canvas id="canvas-lie-interp" width="540" height="350" class="orbitable"></canvas>
           <div class="metrics-row" id="lie-metrics"></div>
         </div>
         <div class="card">
@@ -118,8 +124,8 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3>S² Spherical Triangle Holonomy</h3>
-          <canvas id="canvas-man-s2" width="540" height="310"></canvas>
+          <h3>S² Spherical Triangle Holonomy <small class="hint">(drag to orbit)</small></h3>
+          <canvas id="canvas-man-s2" width="540" height="320" class="orbitable"></canvas>
           <div class="sliders-grid">
             <label>Orbit: <span id="s2-az-val">38°</span><input type="range" id="s2-az" min="0" max="360" value="38" /></label>
             <label>Vertex B lon: <span id="s2-lon-val">90°</span><input type="range" id="s2-lon" min="20" max="140" value="90" /></label>
@@ -158,8 +164,8 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3>Clebsch-Gordan Decomposition 1⊗1 = 0⊕1⊕2</h3>
-          <canvas id="canvas-ten-cg" width="540" height="300"></canvas>
+          <h3>Clebsch-Gordan 1⊗1 = 0⊕1⊕2 (3D Tensor Body) <small class="hint">(drag to orbit)</small></h3>
+          <canvas id="canvas-ten-cg" width="540" height="310" class="orbitable"></canvas>
           <div class="sliders-grid">
             <label>Yaw: <span id="cg-yaw-val">35°</span><input type="range" id="cg-yaw" min="-180" max="180" value="35" /></label>
             <label>Pitch: <span id="cg-pitch-val">20°</span><input type="range" id="cg-pitch" min="-90" max="90" value="20" /></label>
@@ -168,8 +174,8 @@
           <div class="metrics-row" id="cg-metrics"></div>
         </div>
         <div class="card">
-          <h3>SO(3) Bimodal Geodesic Flow (Lie Euler)</h3>
-          <canvas id="canvas-ten-flow" width="540" height="300"></canvas>
+          <h3>SO(3) Bimodal Geodesic Flow (3D Sphere) <small class="hint">(drag to orbit)</small></h3>
+          <canvas id="canvas-ten-flow" width="540" height="310" class="orbitable"></canvas>
           <div class="controls-inline" style="margin-top:8px;">
             <label>Flow t: <span id="flow-t-val">0.00</span>
               <input type="range" id="flow-t" min="0" max="1" step="0.01" value="0.00" />
